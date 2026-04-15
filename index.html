@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chrispine Adams Mtocha — Economist & Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream:       #f7f2e8;
+    --parchment:   #ede6d5;
+    --forest:      #1b3022;
+    --gold:        #b8860b;
+    --gold-light:  #d4a120;
+    --sienna:      #8b3a2a;
+    --ink:         #1e1e1e;
+    --mid:         #5a5a5a;
+    --light:       #9a9a8a;
+    --serif:       'Cormorant Garamond', Georgia, serif;
+    --sans:        'Outfit', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(247, 242, 232, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,134,11,0.15);
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--forest); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.77rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.25s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+
+  .hero-left {
+    background: var(--forest);
+    padding: 10rem 5rem 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: flex-end; position: relative;
+  }
+  .hero-left::after {
+    content: ''; position: absolute; top: 0; right: -1px; bottom: 0;
+    width: 60px; background: linear-gradient(to right, transparent, var(--cream)); z-index: 2;
+  }
+  .hero-ring { position: absolute; top: 6rem; right: -80px; width: 260px; height: 260px; border-radius: 50%; border: 1.5px solid rgba(184,134,11,0.35); z-index: 1; }
+  .hero-ring-inner { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(184,134,11,0.2); }
+
+  .hero-tag { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards; }
+  .hero-name { font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 300; line-height: 1.1; color: var(--cream); margin-bottom: 0.4rem; opacity: 0; animation: fadeUp 0.9s ease 0.35s forwards; }
+  .hero-name em { font-style: italic; color: var(--gold-light); }
+  .hero-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 300; color: rgba(247,242,232,0.6); margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.9s ease 0.5s forwards; }
+  .hero-divider { width: 60px; height: 1px; background: var(--gold); margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.9s ease 0.6s forwards; }
+  .hero-blurb { font-size: 0.9rem; color: rgba(247,242,232,0.55); max-width: 360px; line-height: 1.9; opacity: 0; animation: fadeUp 0.9s ease 0.7s forwards; }
+
+  .hero-right { padding: 10rem 5rem 6rem 6rem; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; margin-bottom: 4rem; opacity: 0; animation: fadeUp 0.9s ease 0.85s forwards; }
+  .hero-stat-num { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--forest); line-height: 1; }
+  .hero-stat-num span { font-size: 1.5rem; color: var(--gold); }
+  .hero-stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--light); margin-top: 0.35rem; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.8rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 0.3rem; transition: color 0.25s, gap 0.25s; opacity: 0; animation: fadeUp 0.9s ease 1s forwards; }
+  .hero-cta:hover { color: var(--gold); gap: 1.2rem; }
+  .hero-cta svg { width: 16px; height: 16px; }
+
+  section { padding: 7rem 5rem; position: relative; z-index: 1; }
+  .section-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 300; line-height: 1.2; color: var(--forest); margin-bottom: 3rem; }
+
+  #about { background: var(--parchment); border-top: 1px solid rgba(184,134,11,0.12); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+  .about-aside { position: sticky; top: 7rem; }
+  .about-meta-block { margin-bottom: 2.2rem; }
+  .about-meta-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light); margin-bottom: 0.4rem; }
+  .about-meta-val { font-size: 0.9rem; color: var(--ink); font-weight: 400; }
+  .interest-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+  .chip { font-size: 0.72rem; padding: 0.3rem 0.8rem; background: var(--forest); color: rgba(247,242,232,0.8); border-radius: 20px; }
+  .about-body p { font-size: 1rem; color: var(--mid); margin-bottom: 1.4rem; line-height: 1.9; }
+  .about-body p:first-child { font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
+
+  #research { background: var(--cream); }
+  .research-intro { font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--mid); max-width: 680px; margin-bottom: 4rem; line-height: 1.9; }
+
+  .dissertation-box { background: var(--forest); padding: 3rem; margin-bottom: 4rem; position: relative; overflow: hidden; }
+  .dissertation-box::before { content: '⌗'; position: absolute; right: 2.5rem; top: 2rem; font-size: 6rem; color: rgba(184,134,11,0.12); font-family: monospace; line-height: 1; }
+  .diss-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .diss-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: var(--cream); line-height: 1.35; margin-bottom: 1.5rem; }
+  .diss-supervisors { font-size: 0.82rem; color: rgba(247,242,232,0.5); }
+
+  .paper-list { display: flex; flex-direction: column; }
+  .paper-item { display: grid; grid-template-columns: 56px 1fr; gap: 2rem; padding: 2.2rem 0; border-bottom: 1px solid rgba(184,134,11,0.12); align-items: start; }
+  .paper-item:first-child { border-top: 1px solid rgba(184,134,11,0.12); }
+  .paper-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: rgba(184,134,11,0.3); line-height: 1; padding-top: 0.2rem; }
+  .paper-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.4; }
+  .paper-meta { font-size: 0.8rem; color: var(--light); margin-bottom: 0.5rem; }
+  .paper-method { display: inline-block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(184,134,11,0.3); padding: 0.15rem 0.6rem; margin-top: 0.4rem; }
+
+  .pub-card { background: var(--parchment); padding: 2rem; border-left: 3px solid var(--gold); margin-top: 4rem; }
+  .pub-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .pub-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--ink); line-height: 1.5; margin-bottom: 0.6rem; }
+  .pub-citation { font-size: 0.82rem; color: var(--mid); line-height: 1.7; }
+  .pub-citation a { color: var(--gold); text-decoration: none; }
+  .pub-citation a:hover { text-decoration: underline; }
+
+  .wp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+  .wp-card { padding: 2rem; border: 1px solid rgba(184,134,11,0.15); background: var(--parchment); transition: border-color 0.25s, transform 0.25s; }
+  .wp-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .wp-card-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sienna); margin-bottom: 0.8rem; }
+  .wp-card-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--ink); line-height: 1.4; margin-bottom: 0.8rem; }
+  .wp-card-authors { font-size: 0.8rem; color: var(--light); }
+
+  #background { background: var(--forest); }
+  #background .section-label { color: var(--gold-light); }
+  #background .section-title { color: var(--cream); }
+  .bg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+
+  .timeline { display: flex; flex-direction: column; }
+  .tl-item { display: grid; grid-template-columns: 36px 1fr; gap: 1.5rem; padding-bottom: 2.5rem; position: relative; }
+  .tl-item::before { content: ''; position: absolute; top: 8px; left: 10px; bottom: 0; width: 1px; background: rgba(184,134,11,0.2); }
+  .tl-item:last-child::before { display: none; }
+  .tl-dot { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--forest); flex-shrink: 0; margin-top: 3px; position: relative; z-index: 1; }
+  .tl-date { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+  .tl-role { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--cream); line-height: 1.3; margin-bottom: 0.25rem; }
+  .tl-org { font-size: 0.85rem; color: rgba(247,242,232,0.5); line-height: 1.5; }
+
+  .edu-block { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(184,134,11,0.12); }
+  .edu-block:last-child { border-bottom: none; margin-bottom: 0; }
+  .edu-degree { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--cream); margin-bottom: 0.3rem; line-height: 1.4; }
+  .edu-inst { font-size: 0.85rem; color: rgba(247,242,232,0.5); margin-bottom: 0.2rem; }
+  .edu-thesis { font-size: 0.82rem; color: rgba(247,242,232,0.35); font-style: italic; margin-top: 0.3rem; line-height: 1.5; }
+  .edu-year { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: 0.5rem; }
+
+  #awards { background: var(--parchment); border-top: 1px solid rgba(184,134,11,0.12); }
+  .awards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(184,134,11,0.1); }
+  .award-item { background: var(--parchment); padding: 1.8rem 2rem; transition: background 0.2s; }
+  .award-item:hover { background: var(--cream); }
+  .award-year { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .award-title { font-family: var(--serif); font-size: 1rem; font-weight: 400; color: var(--ink); line-height: 1.4; margin-bottom: 0.3rem; }
+  .award-body { font-size: 0.82rem; color: var(--mid); }
+
+  #teaching { background: var(--cream); border-top: 1px solid rgba(184,134,11,0.12); }
+  .teach-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+  .teach-card { padding: 2rem; border: 1px solid rgba(184,134,11,0.15); }
+  .teach-role { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); margin-bottom: 0.4rem; }
+  .teach-inst { font-size: 0.82rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .teach-detail { font-size: 0.82rem; color: var(--mid); line-height: 1.7; }
+
+  #contact { background: var(--forest); }
+  #contact .section-label { color: var(--gold-light); }
+  #contact .section-title { color: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; align-items: start; }
+  .contact-tagline { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 300; line-height: 1.3; color: var(--cream); margin-bottom: 2rem; }
+  .contact-tagline em { font-style: italic; color: var(--gold); }
+  .contact-text { font-size: 0.9rem; color: rgba(247,242,232,0.55); line-height: 1.9; margin-bottom: 2.5rem; }
+  .contact-email { font-family: var(--serif); font-size: 1.15rem; color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 0.2rem; transition: color 0.2s; }
+  .contact-email:hover { color: var(--gold); }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link-row { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: rgba(247,242,232,0.6); font-size: 0.88rem; transition: color 0.2s; padding: 0.9rem 1.2rem; border: 1px solid rgba(184,134,11,0.15); background: rgba(184,134,11,0.04); }
+  .contact-link-row:hover { color: var(--gold); border-color: var(--gold); }
+  .contact-link-icon { width: 36px; height: 36px; background: rgba(184,134,11,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem; color: var(--gold); font-weight: 500; }
+
+  footer { background: #0f1e14; padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.78rem; color: rgba(247,242,232,0.25); }
+  footer a { color: rgba(247,242,232,0.25); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--gold); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2.5rem 4rem; }
+    .hero-left::after { display: none; }
+    .hero-ring { display: none; }
+    .hero-right { padding: 3rem 2.5rem 6rem; }
+    section { padding: 5rem 2.5rem; }
+    .about-grid, .bg-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-aside { position: static; }
+    .wp-grid, .awards-grid, .teach-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Chrispine A. Mtocha</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-ring"><div class="hero-ring-inner"></div></div>
+    <div class="hero-tag">Economist &amp; Impact Evaluation Specialist</div>
+    <h1 class="hero-name">Chrispine<br><em>Adams Mtocha</em></h1>
+    <p class="hero-title">PhD Scholar, RESEP · Stellenbosch University</p>
+    <div class="hero-divider"></div>
+    <p class="hero-blurb">Over eight years bridging rigorous empirical research and development policy across Africa — from Malawi's digital economy to education inequality spanning fifteen countries.</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-grid">
+      <div>
+        <div class="hero-stat-num">8<span>+</span></div>
+        <div class="hero-stat-label">Years of Experience</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">20<span>+</span></div>
+        <div class="hero-stat-label">Research Projects</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5<span>+</span></div>
+        <div class="hero-stat-label">Int'l Organisations</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">15<span>+</span></div>
+        <div class="hero-stat-label">SACMEQ Countries</div>
+      </div>
+    </div>
+    <a class="hero-cta" href="#research">
+      Explore Research
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-aside reveal">
+      <div class="section-label">Who I Am</div>
+      <h2 class="section-title">About</h2>
+      <div class="about-meta-block">
+        <div class="about-meta-label">Current Position</div>
+        <div class="about-meta-val">
+          PhD Scholar, RESEP<br>
+          <span style="color:var(--light);font-size:0.85rem;">Stellenbosch University</span>
+        </div>
+      </div>
+      <div class="about-meta-block">
+        <div class="about-meta-label">Nationality &amp; Location</div>
+        <div class="about-meta-val">Malawian · Stellenbosch &amp; Lilongwe</div>
+      </div>
+      <div class="about-meta-block">
+        <div class="about-meta-label">Research Interests</div>
+        <div class="interest-chips">
+          <span class="chip">Development Economics</span>
+          <span class="chip">Economics of Education</span>
+          <span class="chip">Impact Evaluation</span>
+          <span class="chip">Microeconometrics</span>
+          <span class="chip">Poverty Measurement</span>
+          <span class="chip">Health Economics</span>
+          <span class="chip">Digital Policy</span>
+          <span class="chip">Social Protection</span>
+          <span class="chip">Spatial Econometrics</span>
+          <span class="chip">Agricultural Economics</span>
+        </div>
+      </div>
+      <div class="about-meta-block">
+        <div class="about-meta-label">Technical Skills</div>
+        <div class="about-meta-val" style="font-size:0.85rem;color:var(--mid);">Stata · R · SPSS · SurveyCTO · ODK · KoboToolbox · Python · Microsoft Office</div>
+      </div>
+    </div>
+
+    <div class="about-body reveal">
+      <p>An economist and impact evaluation specialist with over eight years of experience in development policy, research, and project implementation across Africa. My work focuses on generating credible evidence that informs policy on poverty reduction, education, digital transformation, and inclusive growth.</p>
+      <p>I am currently a PhD scholar under the Research on Socio-Economic Policy (RESEP) group at Stellenbosch University, where my dissertation investigates spatial and structural determinants of educational inequality in Sub-Saharan Africa using quasi-experimental methods.</p>
+      <p>Previously, I served as Impact Evaluation Coordinator (STC) with the World Bank's Development Impact Evaluation (DIME) team (January 2024 – June 2025), supporting rigorous evaluations of social protection programmes in Malawi and Sierra Leone — including baseline data collection covering over 10,000 households. Prior to that, I worked as an Economist for the Malawi Government's Ministry of Information and Digitalization, contributing to the National Digitalization Policy, Digital Economy Strategy, and Malawi Postal Policy.</p>
+      <p>I am a partner at Everest Intelligent Consult Limited, a research consultancy in Lilongwe, and serve as Secretary of the Emerging African Researchers' Network (EARN). I am a member of the African Association of Agricultural Economics (AAAE) and the Economics Association of Malawi (ECAMA).</p>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="section-label reveal">What I Study</div>
+  <h2 class="section-title reveal">Research</h2>
+  <p class="research-intro reveal">My dissertation employs quasi-experimental methods — instrumental variables, staggered difference-in-differences, and within-pupil first-difference designs — to isolate causal mechanisms behind educational outcomes in Sub-Saharan Africa.</p>
+
+  <div class="dissertation-box reveal">
+    <div class="diss-label">PhD Dissertation · In Progress · May 2025 –</div>
+    <div class="diss-title">Spatial and Structural Determinants of Educational Inequality in Sub-Saharan Africa</div>
+    <div class="diss-supervisors">
+      Supervised by Prof. Marisa von Fintel · Prof. Servaas van der Berg · Prof. Dieter von Fintel<br>
+      Research on Socio-Economic Policy (RESEP), Stellenbosch University
+    </div>
+  </div>
+
+  <div class="paper-list">
+    <div class="paper-item reveal">
+      <div class="paper-num">01</div>
+      <div>
+        <div class="paper-title">Child Discipline, Parental Investment and Educational Outcomes in Malawi</div>
+        <div class="paper-meta">Malawi · Radio Signal Intensity as Instrument</div>
+        <span class="paper-method">Instrumental Variables</span>
+      </div>
+    </div>
+    <div class="paper-item reveal">
+      <div class="paper-num">02</div>
+      <div>
+        <div class="paper-title">Informal Settlement Upgrading and Educational Outcomes in South Africa</div>
+        <div class="paper-meta">South Africa · Callaway-Sant'Anna Estimator</div>
+        <span class="paper-method">Staggered DiD</span>
+      </div>
+    </div>
+    <div class="paper-item reveal">
+      <div class="paper-num">03</div>
+      <div>
+        <div class="paper-title">Teacher Content Knowledge, Gender Gaps and Learning Outcomes Across Sub-Saharan Africa</div>
+        <div class="paper-meta">SACMEQ IV · 15+ Countries · Supply-Side Neutrality</div>
+        <span class="paper-method">Within-Pupil First-Difference</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub-card reveal">
+    <div class="pub-label">Peer-Reviewed Publication · 2024</div>
+    <div class="pub-title">Multidimensional Poverty Changes in Malawi</div>
+    <div class="pub-citation">
+      Mtocha, C.A., Chirwa, G.C., &amp; Mazalale, J. (2024). In: <em>The Palgrave Handbook of Global Social Problems</em>. Palgrave Macmillan, Cham.<br>
+      <a href="https://doi.org/10.1007/978-3-030-68127-2_462-1" target="_blank" rel="noopener">doi.org/10.1007/978-3-030-68127-2_462-1 →</a>
+    </div>
+  </div>
+
+
+  <div style="margin-top:3rem;" class="reveal">
+    <div class="section-label">Conference Presentations</div>
+    <div style="padding:1.8rem 2rem;border:1px solid rgba(184,134,11,0.15);background:var(--parchment);margin-top:1rem;">
+      <div style="font-family:var(--serif);font-size:1.05rem;color:var(--ink);margin-bottom:0.6rem;line-height:1.5;">
+        Impact of Off-farm Income Diversification on Consumption, Diets and Under-Five Nutrition Status: Evidence from Malawi 2010–2019
+      </div>
+      <div style="font-size:0.82rem;color:var(--mid);">
+        Mulagha-Maganga, A., <strong>Mtocha, C.A.</strong>, Mwanyongo, T., Mkagula, E., &amp; Rajabu, E.<br>
+        <span style="color:var(--gold);">7th AAAE &amp; 60th AEASA Conference · Durban, South Africa · September 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="section-label reveal">Where I've Been</div>
+  <h2 class="section-title reveal">Background</h2>
+
+  <div class="bg-grid">
+    <div>
+      <div class="section-label reveal" style="margin-bottom:1.5rem;">Experience</div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-date">May 2025 – Present</div>
+            <div class="tl-role">Doctoral Researcher</div>
+            <div class="tl-org">RESEP, Stellenbosch University</div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-date">Jan 2024 – Jun 2025</div>
+            <div class="tl-role">Impact Evaluation Coordinator (STC)</div>
+            <div class="tl-org">World Bank DIME Group — PEI Impact Collaborative<br>
+            <em style="font-size:0.78rem;opacity:0.7;">Malawi (SSRLP) · Sierra Leone (PSSNYE)</em></div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-date">Jul 2022 – Jul 2024</div>
+            <div class="tl-role">Economist</div>
+            <div class="tl-org">Ministry of Information &amp; Digitalization, Malawi Government<br>
+            <em style="font-size:0.78rem;opacity:0.7;">National Digitalization Policy · Digital Economy Strategy</em></div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-date">Jul 2022 – Present</div>
+            <div class="tl-role">Director of Research &amp; Evaluations</div>
+            <div class="tl-org">Everest Intelligent Consult Limited — Lilongwe, Malawi</div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-date">May 2018 – Jul 2022</div>
+            <div class="tl-role">Research Consultant</div>
+            <div class="tl-org">Centre for Development Management (CDM) — Lilongwe, Malawi<br>
+            <em style="font-size:0.78rem;opacity:0.7;">20+ evaluations; BEMS &amp; M-CLIME systems</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label reveal" style="margin-bottom:1.5rem;">Education</div>
+      <div class="edu-block reveal">
+        <div class="edu-degree">PhD in Economics <em style="font-style:italic;color:rgba(247,242,232,0.35);font-size:0.88rem;">(In Progress)</em></div>
+        <div class="edu-inst">Stellenbosch University — RESEP</div>
+        <div class="edu-year">May 2025 – Present</div>
+      </div>
+      <div class="edu-block reveal">
+        <div class="edu-degree">MA in Economics</div>
+        <div class="edu-inst">University of Malawi · via AERC<br><span style="font-size:0.78rem;opacity:0.55;">Econometrics &amp; Health Economics</span></div>
+        <div class="edu-thesis">Thesis: Assessment of Multidimensional Poverty Changes in Malawi: Evidence from 2010–2019 Data</div>
+        <div class="edu-year">October 2023</div>
+      </div>
+      <div class="edu-block reveal">
+        <div class="edu-degree">BSc in Agricultural Economics</div>
+        <div class="edu-inst">Lilongwe University of Agriculture and Natural Resources (LUANAR)</div>
+        <div class="edu-thesis">Thesis: The Economics of Smallholder Tobacco Farmers in Malawi</div>
+        <div class="edu-year">April 2018</div>
+      </div>
+      <div style="margin-top:2rem;" class="reveal">
+        <div class="section-label" style="margin-bottom:1rem;">Selected Collaborations</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <span style="font-size:0.78rem;color:rgba(247,242,232,0.5);padding:0.3rem 0.8rem;border:1px solid rgba(247,242,232,0.1);">World Bank</span>
+          <span style="font-size:0.78rem;color:rgba(247,242,232,0.5);padding:0.3rem 0.8rem;border:1px solid rgba(247,242,232,0.1);">UNICEF</span>
+          <span style="font-size:0.78rem;color:rgba(247,242,232,0.5);padding:0.3rem 0.8rem;border:1px solid rgba(247,242,232,0.1);">UNDP</span>
+          <span style="font-size:0.78rem;color:rgba(247,242,232,0.5);padding:0.3rem 0.8rem;border:1px solid rgba(247,242,232,0.1);">USAID</span>
+          <span style="font-size:0.78rem;color:rgba(247,242,232,0.5);padding:0.3rem 0.8rem;border:1px solid rgba(247,242,232,0.1);">DFID</span>
+          <span style="font-size:0.78rem;color:rgba(247,242,232,0.5);padding:0.3rem 0.8rem;border:1px solid rgba(247,242,232,0.1);">GIZ</span>
+          <span style="font-size:0.78rem;color:rgba(247,242,232,0.5);padding:0.3rem 0.8rem;border:1px solid rgba(247,242,232,0.1);">NIRAS</span>
+          <span style="font-size:0.78rem;color:rgba(247,242,232,0.5);padding:0.3rem 0.8rem;border:1px solid rgba(247,242,232,0.1);">Save the Children</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="section-label reveal">Recognition</div>
+  <h2 class="section-title reveal">Awards &amp; Fellowships</h2>
+  <div class="awards-grid reveal">
+    <div class="award-item">
+      <div class="award-year">2024</div>
+      <div class="award-title">RESEP Doctoral Scholarship</div>
+      <div class="award-body">Research on Socio-Economic Policy, Stellenbosch University</div>
+    </div>
+    <div class="award-item">
+      <div class="award-year">2024</div>
+      <div class="award-title">Best Student — Publication Award</div>
+      <div class="award-body">MA Economics 2020 Cohort, University of Malawi</div>
+    </div>
+    <div class="award-item">
+      <div class="award-year">2023</div>
+      <div class="award-title">PARI/AAE Travel Grant</div>
+      <div class="award-body">USD 2,000 for AAAE &amp; AEASA Conference, Durban</div>
+    </div>
+    <div class="award-item">
+      <div class="award-year">2023</div>
+      <div class="award-title">PAYAIG Fellowship</div>
+      <div class="award-body">Pan-African Youth Ambassadors for Internet Governance — English Cohort</div>
+    </div>
+    <div class="award-item">
+      <div class="award-year">2022</div>
+      <div class="award-title">Best Performing Student — AERC/JFE</div>
+      <div class="award-body">African Economic Research Consortium</div>
+    </div>
+    <div class="award-item">
+      <div class="award-year">2014–2017</div>
+      <div class="award-title">Japan Tobacco International Merit Scholarship</div>
+      <div class="award-body">Full undergraduate merit scholarship</div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="section-label reveal">Knowledge Sharing</div>
+  <h2 class="section-title reveal">Teaching</h2>
+  <div class="teach-grid reveal">
+    <div class="teach-card">
+      <div class="teach-role">Tutor — Development Economics</div>
+      <div class="teach-inst">Stellenbosch University · 2025–Present</div>
+      <div class="teach-detail">Tutoring Masters and Honours students in development economics, covering DiD, IV, spatial methods, and policy evaluation.</div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-role">Assistant Lecturer — Econometrics</div>
+      <div class="teach-inst">LUANAR, Malawi · Oct 2017 – May 2018</div>
+      <div class="teach-detail">Supervised by Dr Lawrence Mapemba. Tutored 60 third-year Economics students in data management and analysis using Stata.</div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-role">Tutor — Statistics for Economists</div>
+      <div class="teach-inst">University of Malawi · Aug–Dec 2021</div>
+      <div class="teach-detail">Supervised by Mr Lucious Cassim. Tutored second-year Economics students in applied statistics and quantitative methods.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="contact-tagline">Let's talk about <em>research,</em> policy, and the data in between.</h2>
+      <p class="contact-text">I am open to research collaborations, consultancy engagements, and conversations about development economics, education policy, and impact evaluation across Sub-Saharan Africa.</p>
+      <a class="contact-email" href="mailto:chrispineadamsmtocha@gmail.com">chrispineadamsmtocha@gmail.com</a>
+    </div>
+    <div class="contact-links reveal">
+      <a class="contact-link-row" href="https://www.linkedin.com/in/chrispine-adams-mtocha-754112102" target="_blank" rel="noopener">
+        <div class="contact-link-icon">in</div>
+        LinkedIn Profile
+      </a>
+      <a class="contact-link-row" href="https://scholar.google.com/citations?user=ax2StdYAAAAJ" target="_blank" rel="noopener">
+        <div class="contact-link-icon">GS</div>
+        Google Scholar
+      </a>
+      <a class="contact-link-row" href="https://orcid.org/0009-0005-4314-3970" target="_blank" rel="noopener">
+        <div class="contact-link-icon">iD</div>
+        ORCID — 0009-0005-4314-3970
+      </a>
+      <a class="contact-link-row" href="https://www.worldbank.org/en/research/dime" target="_blank" rel="noopener">
+        <div class="contact-link-icon">WB</div>
+        World Bank DIME
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Chrispine Adams Mtocha · Stellenbosch · Lilongwe</p>
+  <p><a href="mailto:chrispineadamsmtocha@gmail.com">chrispineadamsmtocha@gmail.com</a></p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
